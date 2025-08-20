@@ -5,7 +5,7 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
 
 # ===== CONFIGURATION =====
-TOKEN = os.environ.get("TOKEN")  # Token from environment variable
+TOKEN = "8011310748:AAFIp8gvloQ--cFInj9slA3ZkvawecJf434"  # Directly token डाल दिया
 STREAMLINK_PATH = "streamlink"  # ffmpeg के बजाय streamlink
 VIDEO_PATH = "video.mp4"
 MAX_TELEGRAM_SIZE = 2 * 1024 * 1024 * 1024  # 2 GB
@@ -116,8 +116,6 @@ async def split_and_send(filepath, update, context, caption_text):
         await update.message.reply_text(f"⚠️ स्प्लिटिंग में समस्या: {e}")
 
 if __name__ == "__main__":
-    if not TOKEN:
-        raise ValueError("⚠️ Telegram Bot Token not found. Set TOKEN environment variable.")
     app = ApplicationBuilder().token(TOKEN).build()
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
     print("✅ Bot चालू हो गया है...")
